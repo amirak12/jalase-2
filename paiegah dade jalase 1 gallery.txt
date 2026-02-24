@@ -1,0 +1,150 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace redam_to_caculator
+{
+    public partial class Form1 : Form
+    {
+        int scroll = 0;
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            pictureBox1.Image = Properties.Resources.img12;
+            scroll = 4;
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            pictureBox1.Image = Properties.Resources.img9;
+            scroll = 1;
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            pictureBox1.Image = Properties.Resources.img8;
+            scroll = 2;
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            pictureBox1.Image = Properties.Resources.img7;
+            scroll = 3;
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            pictureBox1.Height += 30;
+            pictureBox1.Width += 30;
+        }
+
+        private void button7_Click(object sender, EventArgs e)
+        {
+            pictureBox1.Height -= 30;
+            pictureBox1.Width -= 30;
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+            if ((scroll -1) > 0 && (scroll-1) <=4) 
+            {
+                scroll -= 1;
+
+            }
+            if (scroll == 1)
+            {
+                pictureBox1.Image = Properties.Resources.img9;
+
+            }
+            else if (scroll == 2)
+            {
+                pictureBox1.Image = Properties.Resources.img8;
+            }
+            else if (scroll == 3)
+            {
+                pictureBox1.Image = Properties.Resources.img7;
+            }
+            else if (scroll == 4)
+            {
+                pictureBox1.Image = Properties.Resources.img12;
+            }
+            
+        }
+
+        private void button9_Click(object sender, EventArgs e)
+        {
+            if ((scroll + 1) > 0 && (scroll+1) <= 4)
+            {
+                scroll += 1;
+
+            }
+            if (scroll == 1) 
+            {
+                pictureBox1.Image = Properties.Resources.img9;
+
+            }
+            else if (scroll == 2) 
+            {
+                pictureBox1.Image = Properties.Resources.img8;
+            }
+            else if (scroll == 3)
+            {
+                pictureBox1.Image = Properties.Resources.img7;
+            }
+            else if (scroll == 4)
+            {
+                pictureBox1.Image = Properties.Resources.img12;
+            }
+            
+        }
+
+        private void openFileDialog1_FileOk(object sender, CancelEventArgs e)
+        {
+
+        }
+
+        private void button12_Click(object sender, EventArgs e)
+        {
+            fontDialog1.ShowDialog();
+            label1.Font = fontDialog1.Font;
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button10_Click(object sender, EventArgs e)
+        {
+            openFileDialog1.ShowDialog();
+            pictureBox1.ImageLocation = openFileDialog1.FileName;
+
+        }
+
+        private void button11_Click(object sender, EventArgs e)
+        {
+            colorDialog1.ShowDialog();
+            label1.ForeColor = colorDialog1.Color;  
+        }
+    }
+}
